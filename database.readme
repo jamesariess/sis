@@ -1,0 +1,33 @@
+COPY THIS AND PASTE THIS IN PHPMYADMIN
+------------------------------------------------------------------------------------------------------------------------------------------------------
+CREATE DATABASE IF NOT EXISTS user_portal;
+USE user_portal;
+
+-- Roles table
+CREATE TABLE IF NOT EXISTS roles (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    role_name VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- Users table
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL UNIQUE,
+    username VARCHAR(50) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role_id INT,
+    FOREIGN KEY (role_id) REFERENCES roles(id)
+);
+
+-- Shared announcements table
+CREATE TABLE IF NOT EXISTS announcements (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    content TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Insert roles
+INSERT IGNORE INTO roles (id, role_name) VALUES
+(1, 'Student'),
+(2, 'Admin');
